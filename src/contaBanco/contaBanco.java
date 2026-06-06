@@ -4,44 +4,45 @@ import java.util.Scanner;
 
 public class contaBanco {
     public static void main(String[] args) {
-        Scanner t = new Scanner(System.in);
-        criarContaBanco c1 = new criarContaBanco();
+        criarContaBanco novaConta = new criarContaBanco();
+        Scanner digitar = new Scanner(System.in);
 
-        System.out.print("\nVocê deseja abrir uma conta [S/N]: ");
-        String resp = t.next().toLowerCase();
+        System.out.println("******************************************");
+        System.out.println("* Olá, seja bem-vindo ao banco Gafanhoto *");
+        System.out.println("******************************************");
 
-        if (resp.equals("s")) {
-            escolhaTipoConta escolha = new escolhaTipoConta();
-            escolha.escolherTipo(c1);
 
-            if (c1.isStatus()) {
-                System.out.println("\nTipo de conta: " + c1.getTipo());
-                System.out.println("Número da conta: " + c1.getNumConta());
-                System.out.printf("Saldo atual: R$ %.2f%n", c1.getSaldo());
+        System.out.println("Você já tem conta aberta [S/N]: ");
+        String respTemConta = digitar.next().toLowerCase();
+
+        if (respTemConta.equals("n")) {
+            System.out.print("\nVocê deseja abrir uma conta [S/N]: ");
+            String respAbrirConta = digitar.next().toLowerCase();
+
+            if (respAbrirConta.equals("s")) {
+                System.out.printf("Qual o seu nome: ");
+                novaConta.setDono(digitar.next());
             }
 
-        } else {
-            System.out.println("Conta não aberta.");
+            if (respAbrirConta.equals("s")) {
+
+                escolhaTipoConta escolha = new escolhaTipoConta();
+                escolha.escolherTipo(novaConta);
+
+                if (novaConta.isStatus()) {
+                    System.out.println("\nDono da conta: " + novaConta.getDono());
+                    System.out.println("Tipo de conta: " + novaConta.getTipo());
+                    System.out.println("Número da conta: " + novaConta.getNumConta());
+                    System.out.printf("Saldo atual: R$ %.2f%n", novaConta.getSaldo());
+
+                    System.out.println();
+
+                    novaConta.selecionarOpercao(novaConta, digitar);
+                }
+
+            } else {
+                System.out.println("Conta não aberta.");
+            }
         }
-
-        t.close();
-
-        System.out.println();
-        c1.getDono();
-
-        System.out.println();
-        c1.pagarMensalidade();
-
-        System.out.println();
-        c1.fecharConta();
-
-        System.out.println();
-        c1.getSaldo();
-
-        System.out.println();
-        c1.sacar(130);
-
-        System.out.println();
-        c1.fecharConta();
     }
 }

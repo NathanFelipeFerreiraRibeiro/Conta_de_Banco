@@ -1,6 +1,6 @@
 package contaBanco;
 
-import org.w3c.dom.ls.LSOutput;
+import java.util.Scanner;
 
 public class criarContaBanco {
 
@@ -65,7 +65,7 @@ public class criarContaBanco {
         }
     }
 
-    public void depositar(float valor) {
+    public void Depositar(float valor) {
         if (!this.status) {
             System.out.println("Não é possível depositar. A conta está fechada.");
             return;
@@ -80,7 +80,7 @@ public class criarContaBanco {
         System.out.printf("Depósito realizado. Saldo atual: %.2f%n", this.saldo);
     }
 
-    public void sacar(float valor) {
+    public void Sacar(float valor) {
         if (!this.status) {
             System.out.println("Não é possível sacar. A conta está fechada.");
             return;
@@ -124,5 +124,68 @@ public class criarContaBanco {
 
         this.saldo -= mensalidade;
         System.out.printf("Mensalidade paga. Saldo atual: %.2f%n", this.saldo);
+    }
+
+    public void selecionarOpercao(criarContaBanco novaConta, Scanner digitar) {
+        Scanner escolherOperacao = digitar;
+
+        System.out.println("Qual o número da sua conta: ");
+        String numeroDigitado = escolherOperacao.next();
+
+        if (numeroDigitado.equals(novaConta.getNumConta())) {
+            boolean operacao = true;
+
+            do {
+                System.out.println("\n---------------------------------------");
+                System.out.println("| Escolha a OPERAÇÃO que deseja fazer |");
+                System.out.println("---------------------------------------\n");
+
+                System.out.println( "1 - DEPOSITAR\n" +
+                        "2 - SACAR\n" +
+                        "3 - PAGAR MENSALIDADE\n" +
+                        "4 - FECHAR CONTA\n" +
+                        "5 - ENCERRAR AÇÃO\n");
+
+                System.out.print("Resposta: ");
+                String selecionarAcao = escolherOperacao.next();
+
+                switch (selecionarAcao) {
+                    case "1":
+                        System.out.println("Quanto deseja depositar senhor(a) " + novaConta.getDono() + ": R$");
+                        float deposito = escolherOperacao.nextFloat();
+                        novaConta.Depositar(deposito);
+                        System.out.println();
+                        break;
+
+                    case "2":
+                        System.out.println("Quanto deseja sacar senhor(a) " + novaConta.getDono() + ": R$");
+                        float sacar = escolherOperacao.nextFloat();
+                        novaConta.Sacar(sacar);
+                        System.out.println();
+                        break;
+
+                    case "3":
+                        novaConta.pagarMensalidade();
+                        System.out.println();
+                        break;
+
+                    case "4":
+                        novaConta.fecharConta();
+                        System.out.println();
+                        break;
+
+                    case "5":
+                        System.out.println("OPERAÇÃO ENCERRADA...");
+                        operacao = false;
+                        break;
+
+                    default:
+                        System.out.println( "Operação invalida!\n" +
+                                "Selecione uma opreção que seja valida!");
+                }
+            } while (operacao);
+        } else {
+            System.out.println("Desculpe, mas essa conta não existe!");
+        }
     }
 }
